@@ -18,36 +18,31 @@
 
 ---
 
-## 📌 Table of Contents
+## Table of Contents
 
-- [About DevOS](#-about-devos)
-- [Key Highlights](#-key-highlights)
-- [Feature Modules](#-feature-modules)
-  - [1. 🏠 Command Center (Dashboard)](#1--command-center-dashboard)
-  - [2. 🤖 Context-Aware AI Copilot (`/ai`)](#2--context-aware-ai-copilot-ai)
-  - [3. 📚 Structured Learning Tracker (`/learning`)](#3--structured-learning-tracker-learning)
-  - [4. 🧠 Smart Spaced Repetition (`/revision`)](#4--smart-spaced-repetition-revision)
-  - [5. 💻 DSA Problem Vault (`/dsa`)](#5--dsa-problem-vault-dsa)
-  - [6. 🚀 Project Showcase & Management (`/projects`)](#6--project-showcase--management-projects)
-  - [7. 📝 Technical Developer Notes (`/notes`)](#7--technical-developer-notes-notes)
-  - [8. 📖 Curated Resource Library (`/resources`)](#8--curated-resource-library-resources)
-  - [9. 📅 Study Planner & Calendar (`/planner`)](#9--study-planner--calendar-planner)
-  - [10. ⏱ Focus & Pomodoro Timer (`/timer`)](#10--focus--pomodoro-timer-timer)
-  - [11. 📈 In-Depth Analytics (`/analytics`)](#11--in-depth-analytics-analytics)
-  - [12. 🔔 Email Notifications & Cron Reminders (`/settings`)](#12--email-notifications--cron-reminders-settings)
-- [System Architecture](#-system-architecture)
-- [Data Flow & Offline Synchronization](#-data-flow--offline-synchronization)
-- [Technology Stack](#-technology-stack)
-- [Project Directory Structure](#-project-directory-structure)
-- [Database Schema & Models](#-database-schema--models)
-- [Environment Variables](#-environment-variables)
-- [Getting Started](#-getting-started)
-- [Database Setup & Seeding](#-database-setup--seeding)
-- [Windows & OneDrive Compatibility](#-windows--onedrive-compatibility)
-- [Production Build & Deployment](#-production-build--deployment)
-- [Security & Best Practices](#-security--best-practices)
-- [Contributing](#-contributing)
-- [License](#-license)
+- **Overview** · [About DevOS](#-about-devos) · [Key highlights](#-key-highlights) · [Feature modules](#-feature-modules)
+- **Setup** · [Getting started](#-getting-started) · [Environment variables](#-environment-variables) · [Database setup and seeding](#4-push-schema-to-database) · [Development commands](#-development-commands) · [Windows and OneDrive](#-windows--onedrive-compatibility)
+- **Architecture** · [System architecture](#-system-architecture) · [Data flow](#-data-flow--offline-synchronization) · [Technology stack](#-technology-stack) · [Project structure](#-project-directory-structure) · [Database schema](#-database-schema--models)
+- **Project** · [Build and deployment](#devos-build-and-deployment) · [Security](#-security--best-practices) · [Contributing](#-contributing) · [License](#-license)
+
+<details>
+
+<summary>Browse all 12 feature modules</summary>
+
+- [Dashboard](#1--command-center-dashboard)
+- [AI Copilot](#2--context-aware-ai-copilot-ai)
+- [Learning tracker](#3--structured-learning-tracker-learning)
+- [Spaced repetition](#4--smart-spaced-repetition-revision)
+- [DSA problems](#5--dsa-problem-vault-dsa)
+- [Projects](#6--project-showcase--management-projects)
+- [Notes](#7--technical-developer-notes-notes)
+- [Resource library](#8--curated-resource-library-resources)
+- [Study planner](#9--study-planner--calendar-planner)
+- [Focus timer](#10--focus--pomodoro-timer-timer)
+- [Analytics](#11--in-depth-analytics-analytics)
+- [Email notifications and reminders](#12--email-notifications--cron-reminders-settings)
+
+</details>
 
 ---
 
@@ -1513,6 +1508,8 @@ DevOS includes an automated fix:
 2. **Automated `postinstall` Hook**: Automatically executes whenever you run `npm install`, ensuring development and production builds run smoothly across Windows, macOS, and Linux.
 
 ---
+
+<a name="devos-build-and-deployment"></a>
 
 ## ☁️ Production Build & Deployment
 
