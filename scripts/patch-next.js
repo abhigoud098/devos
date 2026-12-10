@@ -2,9 +2,11 @@
 const fs = require("fs");
 const path = require("path");
 
+const nextRoot = path.dirname(require.resolve("next/package.json", { paths: [path.join(__dirname, "..", "app")] }));
+
 const filesToPatch = [
-  path.join(__dirname, "..", "node_modules", "next", "dist", "lib", "recursive-delete.js"),
-  path.join(__dirname, "..", "node_modules", "next", "dist", "esm", "lib", "recursive-delete.js"),
+  path.join(nextRoot, "dist", "lib", "recursive-delete.js"),
+  path.join(nextRoot, "dist", "esm", "lib", "recursive-delete.js"),
 ];
 
 for (const filePath of filesToPatch) {

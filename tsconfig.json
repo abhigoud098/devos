@@ -17,22 +17,23 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
     "paths": {
       "@/*": [
-        "./*"
+        "./app/src/*"
+      ],
+      "@backend/*": [
+        "./server/src/*"
+      ],
+      "@shared/*": [
+        "./shared/*"
       ]
-    }
+    },
+    "baseUrl": "."
   },
   "include": [
-    "next-env.d.ts",
+    "app/next-env.d.ts",
     "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts"
+    "**/*.tsx"
   ],
   "exclude": [
     "node_modules"

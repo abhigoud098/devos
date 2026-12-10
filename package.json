@@ -2,65 +2,29 @@
   "name": "devos",
   "version": "0.2.0",
   "private": true,
-  "description": "DevOS — your personal offline developer second brain.",
+  "description": "DevOS \u2014 your personal offline developer second brain.",
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "postinstall": "prisma generate && node scripts/patch-next.js",
-    "start": "next start",
-    "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
-  },
-  "prisma": {
-    "seed": "npx tsx prisma/seed.ts"
+    "dev": "npm run dev --workspace @devos/app --",
+    "build": "npm run db:generate && npm run build --workspace @devos/app",
+    "postinstall": "npm run db:generate && node scripts/patch-next.js",
+    "start": "npm run start --workspace @devos/app --",
+    "lint": "npm run lint --workspace @devos/app && npm run lint --workspace @devos/server && eslint --ext .ts,.tsx shared",
+    "db:generate": "npm run db:generate --workspace @devos/server",
+    "db:push": "npm run db:push --workspace @devos/server",
+    "db:seed": "npm run db:seed --workspace @devos/server",
+    "db:studio": "npm run db:studio --workspace @devos/server"
   },
   "dependencies": {
-    "@hookform/resolvers": "3.9.0",
-    "@prisma/adapter-pg": "^7.9.1",
-    "@prisma/client": "^7.9.1",
-    "@radix-ui/react-dialog": "1.1.1",
-    "@radix-ui/react-label": "2.1.0",
-    "@radix-ui/react-progress": "1.1.0",
-    "@radix-ui/react-select": "2.1.1",
-    "@radix-ui/react-tabs": "1.1.0",
-    "@radix-ui/react-tooltip": "1.1.2",
-    "@types/node": "20.14.13",
-    "@types/nodemailer": "^8.0.1",
-    "@types/pg": "^8.11.10",
-    "@types/react": "18.3.3",
-    "@types/react-dom": "18.3.0",
-    "autoprefixer": "10.4.19",
-    "clsx": "2.1.1",
-    "cmdk": "1.0.0",
-    "date-fns": "3.6.0",
-    "dexie": "4.0.8",
-    "dexie-react-hooks": "1.1.7",
-    "framer-motion": "11.3.19",
-    "lucide-react": "0.417.0",
-    "next": "14.2.5",
-    "nodemailer": "^9.1.0",
-    "pg": "^8.23.0",
-    "postcss": "8.4.40",
-    "prisma": "^7.9.1",
-    "radix-ui": "^1.6.7",
-    "react": "18.3.1",
-    "react-day-picker": "^10.0.1",
-    "react-dom": "18.3.1",
-    "react-hook-form": "7.52.2",
-    "recharts": "2.12.7",
-    "resend": "^6.25.0",
-    "tailwind-merge": "2.4.0",
-    "tailwindcss": "3.4.7",
-    "tailwindcss-animate": "1.0.7",
-    "typescript": "5.5.4",
-    "zod": "3.23.8",
-    "zustand": "4.5.4"
+    "date-fns": "3.6.0"
   },
   "devDependencies": {
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.5",
-    "tsx": "^4.23.13"
-  }
+    "@types/node": "20.14.13",
+    "typescript": "5.5.4"
+  },
+  "workspaces": [
+    "app",
+    "server"
+  ]
 }

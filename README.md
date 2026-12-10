@@ -1165,7 +1165,7 @@ devos/
 <<<<<<< HEAD
 ## 🗄 Database Schema & Models
 
-The PostgreSQL database is managed through [prisma/schema.prisma](file:///c:/Users/gouda/OneDrive/Desktop/devos/prisma/schema.prisma):
+The PostgreSQL database is managed through [server/prisma/schema.prisma](server/prisma/schema.prisma):
 
 | Model | Table Name | Purpose | Key Relationships |
 | :--- | :--- | :--- | :--- |
@@ -1328,8 +1328,10 @@ Database
 <<<<<<< HEAD
 ## 🚀 Getting Started
 
+Next.js screens and the shared layout live in `app/src/pages`. The shared API entry point forwards `/api` requests to feature handlers in `server/src`. The app and server have separate npm workspaces. Run the npm scripts from the repository root.
+
 ### Prerequisites
-- **Node.js**: v18.18.0 or v20+ recommended
+- **Node.js**: 20.19+, 22.12+, or 24+ (use an LTS release)
 - **npm**: v9+
 - **PostgreSQL**: Local instance or cloud provider ([Supabase](https://supabase.com), [Neon](https://neon.tech), [Railway](https://railway.app))
 
@@ -1346,9 +1348,10 @@ npm install
 > **Note**: A `postinstall` hook runs `prisma generate && node scripts/patch-next.js` automatically.
 
 ### 3. Configure Environment Variables
-Copy `.env.example` to `.env.local` and fill in your connection details:
+Copy `example.env` to `.env` and set `DATABASE_URL` to your PostgreSQL connection string. Prisma uses `DIRECT_URL` for schema commands when you supply a separate direct connection.
+
 ```bash
-cp .env.example .env.local
+cp example.env .env
 ```
 =======
 ```text
@@ -1494,7 +1497,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 | `npm start` | Launches the production server locally |
 | `npm run lint` | Runs ESLint to verify code quality with zero warnings |
 | `npm run db:push` | Pushes the Prisma schema changes directly to PostgreSQL |
-| `npm run db:seed` | Populates the database with initial starter data via `prisma/seed.ts` |
+| `npm run db:seed` | Populates the database with initial starter data via `server/prisma/seed.ts` |
 | `npm run db:studio` | Launches Prisma Studio GUI at `http://localhost:5555` to browse data |
 
 ---

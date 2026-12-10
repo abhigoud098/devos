@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "app/.next",
   "crons": [
     {
       "path": "/api/cron/study-reminders",
